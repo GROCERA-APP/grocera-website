@@ -26,6 +26,7 @@ export function Navbar() {
   const isAbout = pathname === "/about";
   const isVendors = pathname === "/vendors";
   const isRiders = pathname === "/riders";
+  const isWishlist = pathname === "/wishlist";
   const isLegal =
     pathname === "/terms-of-use" || pathname === "/privacy-policy";
   const isOverlay = isHome || isLegal || isVendors || isRiders;
@@ -66,7 +67,7 @@ export function Navbar() {
           >
             <Image
               src={
-                isAbout || isVendors || isRiders
+                isAbout || isVendors || isRiders || isWishlist
                   ? "/grocera_logo2.png"
                   : "/grocera_logo.png"
               }
@@ -182,7 +183,7 @@ export function Navbar() {
                 >
                   <Image
                     src={
-                      isAbout || isVendors || isRiders
+                      isAbout || isVendors || isRiders || isWishlist
                         ? "/grocera_logo2.png"
                         : "/grocera_logo.png"
                     }

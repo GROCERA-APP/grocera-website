@@ -15,6 +15,13 @@ export const metadata: Metadata = {
   },
   description:
     "Order fresh groceries from local vendors and get them delivered to your doorstep. Fast, fresh, and affordable.",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,4 +1,4 @@
-import type { FeatureCard, FAQItem } from "@/types";
+import type { FAQItem } from "@/types";
 import { wishlistShowcaseData } from "@/features/home/data/home-data";
 import type { PlaceCard } from "@/components/ui/PlaceSection";
 import type { CtaAction, CtaBannerImage } from "@/components/ui/CtaBanner";
