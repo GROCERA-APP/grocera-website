@@ -3,7 +3,7 @@ import type { FeatureCard, StatItem } from "@/types";
 export const aboutHero = {
   headline: "Bringing groceries\ncloser to everyone.",
   description:
-    "We're making grocery shopping simpler for households in Nigeria from local stores, and for loved ones in the USA sending groceries back home.",
+    "We're making grocery shopping simpler by shopping for your loved ones in Nigeria from the UNITED STATES or send Groceries from the UNITED STATES to your loved ones in NIGERIA",
   image: "/images/hero/about-img.svg",
   imageAlt:
     "Overhead view of fresh Nigerian market produce including plantains, tomatoes, peppers, onions, and greens",

@@ -22,7 +22,7 @@ export function AboutHero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.12, ease: "easeOut" }}
-            className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-[15px]"
+            className="mx-auto mt-5 max-w-[650px] text-sm leading-tight text-neutral-600 sm:text-[15px]"
           >
             {aboutHero.description}
           </motion.p>

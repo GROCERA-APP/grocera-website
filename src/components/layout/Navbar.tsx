@@ -17,10 +17,7 @@ const navLinks = [
   { label: "Riders", href: "/riders" },
 ];
 
-const mobileNavLinks = [
-  ...navLinks,
-  { label: "Contact Us", href: "/contact" },
-];
+const mobileNavLinks = [...navLinks, { label: "Contact Us", href: "/contact" }];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -28,8 +25,10 @@ export function Navbar() {
   const isHome = pathname === "/";
   const isAbout = pathname === "/about";
   const isVendors = pathname === "/vendors";
-  const isLegal = pathname === "/terms-of-use" || pathname === "/privacy-policy";
-  const isOverlay = isHome || isLegal || isVendors;
+  const isRiders = pathname === "/riders";
+  const isLegal =
+    pathname === "/terms-of-use" || pathname === "/privacy-policy";
+  const isOverlay = isHome || isLegal || isVendors || isRiders;
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -55,7 +54,7 @@ export function Navbar() {
           "z-40 w-full transition-colors",
           isOverlay
             ? "absolute inset-x-0 top-0 bg-transparent pt-6 sm:pt-7"
-            : "sticky top-0 bg-[#F9F9F9]/90 py-5 backdrop-blur-md sm:py-6"
+            : "sticky top-0 bg-[#F9F9F9]/90 py-5 backdrop-blur-md sm:py-6",
         )}
       >
         <nav className="mx-auto flex h-10 max-w-[1072px] items-center justify-between px-4">
@@ -66,7 +65,11 @@ export function Navbar() {
             className="flex shrink-0 items-center"
           >
             <Image
-              src={isAbout || isVendors ? "/grocera_logo2.png" : "/grocera_logo.png"}
+              src={
+                isAbout || isVendors || isRiders
+                  ? "/grocera_logo2.png"
+                  : "/grocera_logo.png"
+              }
               alt="Grocera"
               width={363}
               height={120}
@@ -78,10 +81,10 @@ export function Navbar() {
           {/* Center pill nav links (rounded-[12px], h-10) */}
           <ul
             className={cn(
-              "hidden h-10 items-center gap-1 rounded-[12px] px-1.5 backdrop-blur-[6px] md:flex",
+              "hidden h-12 items-center gap-1 rounded-[12px] px-1.5 backdrop-blur-[6px] md:flex",
               isHome
                 ? "border border-white/10 bg-black/10 px-3"
-                : "border border-black/5 bg-black/[0.06]"
+                : "border border-black/5 bg-black/[0.06]",
             )}
           >
             {navLinks.map((link) => {
@@ -95,13 +98,13 @@ export function Navbar() {
                       isHome
                         ? cn(
                             "text-white/90 hover:bg-white/10 hover:text-white",
-                            isActive && "bg-white/15 text-white"
+                            isActive && "bg-white/15 text-white",
                           )
                         : cn(
                             "text-neutral-600 hover:bg-black/5 hover:text-neutral-900",
                             isActive &&
-                              "bg-neutral-900 text-white hover:bg-neutral-900 hover:text-white"
-                          )
+                              "bg-neutral-900 text-white hover:bg-neutral-900 hover:text-white",
+                          ),
                     )}
                   >
                     {link.label}
@@ -137,7 +140,7 @@ export function Navbar() {
               "inline-flex h-10 w-10 items-center justify-center rounded-[12px] border transition-colors md:hidden",
               isHome
                 ? "border-white/15 bg-black/15 text-white hover:bg-white/15"
-                : "border-black/8 bg-white/85 text-neutral-800 shadow-2xs hover:bg-neutral-100"
+                : "border-black/8 bg-white/85 text-neutral-800 shadow-2xs hover:bg-neutral-100",
             )}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
@@ -163,7 +166,7 @@ export function Navbar() {
               "fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto px-5 py-6 md:hidden",
               isHome
                 ? "bg-brand-primary text-white"
-                : "bg-white text-neutral-900"
+                : "bg-white text-neutral-900",
             )}
             role="dialog"
             aria-modal="true"
@@ -178,7 +181,11 @@ export function Navbar() {
                   className="flex shrink-0 items-center"
                 >
                   <Image
-                    src={isAbout || isVendors ? "/grocera_logo2.png" : "/grocera_logo.png"}
+                    src={
+                      isAbout || isVendors || isRiders
+                        ? "/grocera_logo2.png"
+                        : "/grocera_logo.png"
+                    }
                     alt="Grocera"
                     width={363}
                     height={120}
@@ -195,7 +202,7 @@ export function Navbar() {
                     "inline-flex h-10 w-10 items-center justify-center rounded-[12px] border transition-colors",
                     isHome
                       ? "border-white/15 bg-black/15 text-white hover:bg-white/15"
-                      : "border-neutral-200 bg-neutral-50 text-neutral-800 hover:bg-neutral-100"
+                      : "border-neutral-200 bg-neutral-50 text-neutral-800 hover:bg-neutral-100",
                   )}
                 >
                   <Icon icon={Cancel01Icon} size={20} />
@@ -221,13 +228,14 @@ export function Navbar() {
                           isHome
                             ? cn(
                                 "text-white/90 hover:bg-white/10 hover:text-white",
-                                isActive && "bg-white/15 font-medium text-white"
+                                isActive &&
+                                  "bg-white/15 font-medium text-white",
                               )
                             : cn(
                                 "text-neutral-800 hover:bg-neutral-100 hover:text-neutral-900",
                                 isActive &&
-                                  "bg-brand-light font-medium text-brand-primary"
-                              )
+                                  "bg-brand-light font-medium text-brand-primary",
+                              ),
                         )}
                       >
                         <span>{link.label}</span>
@@ -235,7 +243,7 @@ export function Navbar() {
                           icon={ArrowRight01Icon}
                           size={20}
                           className={cn(
-                            isHome ? "text-white/50" : "text-neutral-400"
+                            isHome ? "text-white/50" : "text-neutral-400",
                           )}
                         />
                       </Link>
@@ -249,7 +257,7 @@ export function Navbar() {
             <div
               className={cn(
                 "mt-8 border-t pt-6",
-                isHome ? "border-white/15" : "border-neutral-200"
+                isHome ? "border-white/15" : "border-neutral-200",
               )}
             >
               <Button
@@ -273,7 +281,7 @@ export function Navbar() {
               <div
                 className={cn(
                   "mt-4 flex items-center justify-center gap-4 text-xs",
-                  isHome ? "text-white/60" : "text-neutral-400"
+                  isHome ? "text-white/60" : "text-neutral-400",
                 )}
               >
                 <Link
@@ -281,7 +289,7 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "transition-colors",
-                    isHome ? "hover:text-white" : "hover:text-neutral-700"
+                    isHome ? "hover:text-white" : "hover:text-neutral-700",
                   )}
                 >
                   Terms of Use
@@ -292,7 +300,7 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "transition-colors",
-                    isHome ? "hover:text-white" : "hover:text-neutral-700"
+                    isHome ? "hover:text-white" : "hover:text-neutral-700",
                   )}
                 >
                   Privacy Policy

@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { VendorHero } from "@/features/vendors/components/VendorHero";
-import { BenefitsSection } from "@/features/vendors/components/BenefitsSection";
+import { OpportunitySection } from "@/features/vendors/components/OpportunitySection";
 import { VendorHowItWorks } from "@/features/vendors/components/VendorHowItWorks";
-import { VendorFAQ } from "@/features/vendors/components/VendorFAQ";
+import { PlaceSection } from "@/components/ui/PlaceSection";
+import {
+  vendorFAQs,
+  vendorPlaceData,
+} from "@/features/vendors/data/vendor-data";
+import { FaqSection } from "@/components/ui/FaqSection";
+import { VendorCtaBanner } from "@/features/vendors/components/VendorCtaBanner";
 
 export const metadata: Metadata = {
   title: "Vendors",
@@ -14,9 +20,19 @@ export default function VendorsPage() {
   return (
     <div className="bg-[#F9F9F9]">
       <VendorHero />
-      <BenefitsSection />
+      <OpportunitySection />
       <VendorHowItWorks />
-      <VendorFAQ />
+      <PlaceSection
+        heading={vendorPlaceData.heading}
+        cards={vendorPlaceData.cards}
+      />
+      <FaqSection
+        heading="Common questions"
+        items={vendorFAQs}
+        multiple
+        defaultOpen="all"
+      />
+      <VendorCtaBanner />
     </div>
   );
 }

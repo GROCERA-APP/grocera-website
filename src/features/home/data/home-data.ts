@@ -5,6 +5,12 @@ export const heroData = {
   subheadline: "",
   primaryCTA: { label: "Download App", href: "/wishlist" },
   secondaryCTA: { label: "Create a wishlist", href: "/wishlist" },
+  video: {
+    src: "/videos/home-hero.mp4",
+    webmSrc: undefined as string | undefined,
+    poster: "/images/hero/home-hero-poster.jpg",
+    alt: "A woman opening a refrigerator in a bright, modern kitchen",
+  },
 };
 
 export interface ShopRegionCard {
@@ -241,7 +247,8 @@ export const ctaBannerData = {
   appStoreCTA: { label: "Download on App Store", href: "/wishlist" },
   googlePlayCTA: { label: "Download on Google Play", href: "/wishlist" },
   mockupImage: "/images/iMockup%20footer.svg",
-  mockupAlt: "Grocera mobile app interface showing store search and grocery categories",
+  mockupAlt:
+    "Grocera mobile app interface showing store search and grocery categories",
 };
 
 export const categoryData = [

@@ -1,4 +1,7 @@
-import type { FeatureCard, StepItem, FAQItem } from "@/types";
+import type { FeatureCard, FAQItem } from "@/types";
+import { wishlistShowcaseData } from "@/features/home/data/home-data";
+import type { PlaceCard } from "@/components/ui/PlaceSection";
+import type { CtaAction, CtaBannerImage } from "@/components/ui/CtaBanner";
 
 export const vendorHero = {
   headline: "Grow your grocery\nbusiness with Grocera.",
@@ -10,69 +13,164 @@ export const vendorHero = {
     "Smiling female Nigerian grocery vendor standing in front of fresh produce displays",
 };
 
-export const vendorBenefits: FeatureCard[] = [
-  {
-    title: "Reach More Customers",
-    description:
-      "Get your store in front of thousands of local shoppers actively looking for groceries nearby.",
-  },
-  {
-    title: "Easy Store Management",
-    description:
-      "Manage your inventory, pricing, and orders from a simple, intuitive vendor dashboard.",
-  },
-  {
-    title: "Reliable Delivery",
-    description:
-      "Our fleet of verified riders handles pickups and deliveries so you can focus on your products.",
-  },
-  {
-    title: "Real-Time Analytics",
-    description:
-      "Track your sales, bestsellers, and customer insights with real-time dashboards and reports.",
-  },
-];
+export interface OpportunityCard {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+}
 
-export const vendorSteps: StepItem[] = [
-  {
-    number: 1,
-    title: "Sign Up",
-    description:
-      "Create your vendor account and provide basic business information.",
-  },
-  {
-    number: 2,
-    title: "Set Up Your Store",
-    description:
-      "Upload your products, set prices, and customize your storefront.",
-  },
-  {
-    number: 3,
-    title: "Start Selling",
-    description:
-      "Go live and start receiving orders from hungry customers in your area.",
-  },
-];
+export const opportunityData = {
+  heading: "More opportunities for your\ngrocery business.",
+  cards: [
+    {
+      id: "customers",
+      title: "Reach More Customers",
+      description:
+        "Make your products visible to customers shopping on Grocera.",
+      image: "/images/reachMoreCustomers.png",
+      imageAlt: "Shopper browsing products on Grocera while grocery shopping",
+    },
+    {
+      id: "store",
+      title: "Manage Your Store",
+      description:
+        "Organise your product, prices and store information in a place.",
+      image: "/images/manageYourStore.png",
+      imageAlt:
+        "Vendor managing products and categories in the store dashboard",
+    },
+    {
+      id: "orders",
+      title: "Stay on Top of Orders",
+      description: "Keep track of incoming orders and manage their fulfilment.",
+      image: "/images/stayOnTopOfOrders.png",
+      imageAlt: "Vendor tracking incoming orders on a laptop",
+    },
+  ] satisfies OpportunityCard[],
+};
+
+export const vendorGetStartedData = {
+  heading: "Get started with\n3 simple steps",
+  steps: [
+    {
+      id: "create-account",
+      number: "01",
+      title: "Create Your Account",
+      description:
+        "Sign up with your email address and create your vendor account to get started.",
+      pastelBg: "#EEF6E7",
+      image: "/images/vendorStep1.svg",
+      imageAlt: "Grocera vendor sign-up screen",
+    },
+    {
+      id: "complete-kyc",
+      number: "02",
+      title: "Complete Your KYC",
+      description:
+        "Submit your business information and required documents for review and approval.",
+      pastelBg: "#ECF2FE",
+      image: "/images/vendorStep2.svg",
+      imageAlt: "Grocera KYC completion screen",
+    },
+    {
+      id: "set-up-store",
+      number: "03",
+      title: "Set Up Your Store",
+      description:
+        "Once approved, set up your store, select products, set prices and get ready to receive orders.",
+      pastelBg: "#EADDBE",
+      image: "/images/vendorStep3.svg",
+      imageAlt: "Grocera vendor store setup screen",
+    },
+  ],
+  // Same scattered category pills as the home page
+  floatingCategories: wishlistShowcaseData.floatingCategories,
+};
+
+export const vendorPlaceData = {
+  heading: "There's a place for\nyou at Grocera.",
+  cards: [
+    {
+      id: "shop",
+      title: "Shop with ease",
+      description:
+        "Find your favourite groceries and get everything delivered to your doorstep.",
+      ctaLabel: "Explore shopping",
+      ctaHref: "/wishlist",
+      image: "/images/vendorShop.svg",
+      imageAlt: "Basket full of fresh fruits and groceries",
+    },
+    {
+      id: "ride",
+      title: "Ride & earn",
+      description:
+        "Join our delivery network, pick up grocery orders, and earn with every completed delivery.",
+      ctaLabel: "Explore riding",
+      ctaHref: "/riders",
+      image: "/images/earn.svg",
+      imageAlt:
+        "Grocera delivery rider on a motorcycle wearing a branded green jacket and delivery bag",
+    },
+  ] satisfies PlaceCard[],
+};
 
 export const vendorFAQs: FAQItem[] = [
   {
-    question: "How much does it cost to join?",
+    question: "How do I become a Grocera vendor?",
     answer:
-      "Signing up is free. We only charge a small commission on each successful order.",
+      "Create a vendor account, complete your KYC by submitting the required information and documents, and wait for the admin team to review your application.",
   },
   {
-    question: "What types of products can I sell?",
+    question: "What documents do I need to register as a vendor?",
     answer:
-      "You can sell fresh produce, packaged goods, beverages, dairy, bakery items, and more.",
+      "You'll be required to provide relevant business information and supporting documents during the KYC process.",
   },
   {
-    question: "How do I receive payments?",
+    question: "How long does the verification process take?",
     answer:
-      "Payments are settled directly to your bank account on a weekly basis.",
+      "Your KYC submission will be reviewed by the Grocera team. You'll be notified once your application has been reviewed.",
   },
   {
-    question: "Can I manage multiple store locations?",
+    question: "Can I manage my store and products on Grocera?",
     answer:
-      "Yes, our platform supports multi-location vendor accounts from a single dashboard.",
+      "Yes. The Grocera Vendor platform allows you to manage your product catalogue, pricing, inventory, store information and orders.",
+  },
+  {
+    question: "How do I receive and manage customer orders?",
+    answer:
+      "Customer orders will appear on your vendor dashboard, where you can view and manage them through the order management section.",
   },
 ];
+
+export const vendorCtaData: {
+  heading: string;
+  actions: CtaAction[];
+  image: CtaBannerImage;
+} = {
+  heading: "Your groceries\nare just a tap\naway.",
+  actions: [
+    {
+      label: "Get Started",
+      href: "/contact",
+      icon: "arrow-up-right",
+      iconPosition: "right",
+      className: "text-brand-primary",
+    },
+    {
+      label: "Log In",
+      href: "/contact",
+      icon: "arrow-right",
+      iconPosition: "right",
+      className: "text-brand-primary",
+    },
+  ],
+  image: {
+    src: "/images/vendorCtaDashboard.png",
+    alt: "Grocera vendor dashboard showing sales overview and orders",
+    width: 720,
+    height: 520,
+    className: "w-[260px] sm:w-[380px] lg:w-[720px] lg:max-w-none",
+  },
+};
