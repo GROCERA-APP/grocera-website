@@ -14,7 +14,7 @@ interface HeroVideoProps {
 }
 
 /**
- * Muted looping background video with reliable React hydration autoplay,
+ * Looping background video with React hydration autoplay,
  * reduced-motion support, and an interactive play/pause control.
  */
 export function HeroVideo({
@@ -44,17 +44,14 @@ export function HeroVideo({
       return;
     }
 
-    // Ensure DOM muted flags are set before calling play() so browsers allow
-    // autoplay even when the MP4 contains an audio track or mounts client-side.
-    video.defaultMuted = true;
-    video.muted = true;
-
     if (video.paused) {
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise
           .then(() => setIsPlaying(!video.paused))
           .catch(() => {
+            // Browsers often block unmuted autoplay before user interaction;
+            // keep paused until the user clicks play.
             setIsPlaying(false);
           });
       }
@@ -69,8 +66,8 @@ export function HeroVideo({
 
     if (video.paused || video.ended) {
       userIntentRef.current = "play";
-      video.defaultMuted = true;
-      video.muted = true;
+      video.muted = false;
+      video.defaultMuted = false;
       if (video.readyState === 0) {
         video.load();
       }
@@ -97,7 +94,6 @@ export function HeroVideo({
         ref={ref}
         src={webmSrc ? undefined : src}
         autoPlay
-        muted
         loop
         playsInline
         preload="auto"
