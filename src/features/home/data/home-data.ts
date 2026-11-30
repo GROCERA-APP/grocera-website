@@ -8,7 +8,7 @@ export const heroData = {
   video: {
     src: "/videos/home-hero.mp4",
     webmSrc: undefined as string | undefined,
-    poster: "/images/hero/home-hero-poster.jpg",
+    poster: "/images/home-hero-poster.svg",
     alt: "A woman opening a refrigerator in a bright, modern kitchen",
   },
 };

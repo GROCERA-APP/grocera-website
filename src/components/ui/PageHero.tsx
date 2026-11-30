@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { motion } from "motion/react";
+import { HeroVideo } from "@/components/ui/HeroVideo";
 import { TornEdgeDivider } from "@/features/home/components/HeroBackdropSvg";
 import { cn } from "@/lib/cn";
 
@@ -56,18 +57,6 @@ export function PageHero({
   floatingRight,
   className,
 }: PageHeroProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Respect "reduce motion": show the poster instead of autoplaying
-  useEffect(() => {
-    if (
-      video &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      videoRef.current?.pause();
-    }
-  }, [video]);
-
   return (
     <section
       className={cn(
@@ -142,20 +131,16 @@ export function PageHero({
             )}
           >
             {video ? (
-              <video
-                ref={videoRef}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                poster={image.src}
-                aria-label={image.alt}
+              <div
+                className="relative w-full"
                 style={{ aspectRatio: `${image.width} / ${image.height}` }}
-                className="block h-auto w-full object-cover"
               >
-                <source src={video.src} type={video.type ?? "video/mp4"} />
-              </video>
+                <HeroVideo
+                  src={video.src}
+                  poster={image.src}
+                  alt={image.alt}
+                />
+              </div>
             ) : (
               <Image
                 src={image.src}
