@@ -81,6 +81,7 @@ export function VendorHero() {
 
           {/* Left floating card: Total Orders 128 */}
           <motion.div
+            aria-hidden="true"
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -88,7 +89,7 @@ export function VendorHero() {
           >
             <Image
               src="/images/hero/vendor-card-orders.svg"
-              alt="Total Orders 128"
+              alt=""
               width={248}
               height={90}
               unoptimized
@@ -98,6 +99,7 @@ export function VendorHero() {
 
           {/* Right floating card: Total Sales ₦450,205.46 */}
           <motion.div
+            aria-hidden="true"
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
@@ -105,7 +107,7 @@ export function VendorHero() {
           >
             <Image
               src="/images/hero/vendor-card-sales.svg"
-              alt="Total Sales ₦450,205.46"
+              alt=""
               width={234}
               height={132}
               unoptimized

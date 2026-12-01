@@ -6,9 +6,12 @@ import {
 } from "@/features/legal/data/privacy-data";
 
 export const metadata: Metadata = {
-  title: "Customized MarketPlace Terms | Privacy Policy",
+  title: "Privacy Policy & Marketplace Terms",
   description:
     "Read Grocera's Customized MarketPlace Terms, marketplace policies, and operational standards.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

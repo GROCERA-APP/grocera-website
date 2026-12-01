@@ -3,9 +3,12 @@ import { ContactHero } from "@/features/contact/components/ContactHero";
 import { CtaBannerSection } from "@/features/home/components/CtaBannerSection";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Us",
   description:
-    "Get in touch with the Grocera team. We'd love to hear from you.",
+    "Contact the Grocera team for support, feedback, or operational and ESG inquiries.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {

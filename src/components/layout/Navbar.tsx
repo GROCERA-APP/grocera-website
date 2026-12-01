@@ -71,7 +71,7 @@ export function Navbar() {
                   ? "/grocera_logo2.png"
                   : "/grocera_logo.png"
               }
-              alt="Grocera"
+              alt="Grocera home"
               width={363}
               height={120}
               className="h-10 w-auto"
@@ -187,7 +187,7 @@ export function Navbar() {
                         ? "/grocera_logo2.png"
                         : "/grocera_logo.png"
                     }
-                    alt="Grocera"
+                    alt="Grocera home"
                     width={363}
                     height={120}
                     className="h-10 w-auto"

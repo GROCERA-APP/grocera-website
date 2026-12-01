@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: "Vendors",
   description:
     "Grow your grocery business with Grocera. Reach more customers, manage your store, and increase your sales.",
+  alternates: {
+    canonical: "/vendors",
+  },
 };
 
 export default function VendorsPage() {

@@ -6,7 +6,7 @@ const footerColumns = [
     title: "Company",
     links: [
       { label: "About Us", href: "/about" },
-      { label: "Customer", href: "/wishlist" },
+      { label: "For Customers", href: "/wishlist" },
       { label: "Vendors", href: "/vendors" },
       { label: "Riders", href: "/riders" },
     ],
@@ -14,10 +14,7 @@ const footerColumns = [
   {
     title: "Social",
     links: [
-      { label: "Twitter (X)", href: "https://twitter.com" },
-      { label: "Facebook", href: "https://facebook.com" },
       { label: "Instagram", href: "https://www.instagram.com/mygrocera/" },
-      { label: "LinkedIn", href: "https://linkedin.com" },
     ],
   },
   {
@@ -40,7 +37,7 @@ export function Footer() {
             <Link href="/" className="inline-flex items-center">
               <Image
                 src="/grocera_logo.png"
-                alt="Grocera"
+                alt="Grocera home"
                 width={363}
                 height={120}
                 className="h-7 w-auto"

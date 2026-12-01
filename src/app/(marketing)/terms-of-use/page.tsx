@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
     "Read the Terms & Conditions for using the GROCERA grocery marketplace and services.",
+  alternates: {
+    canonical: "/terms-of-use",
+  },
 };
 
 export default function TermsOfUsePage() {

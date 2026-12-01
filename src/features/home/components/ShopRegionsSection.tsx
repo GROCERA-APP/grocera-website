@@ -46,6 +46,7 @@ export function ShopRegionsSection() {
                   <div className="mt-5">
                     <Link
                       href={card.ctaHref}
+                      aria-label={`${card.ctaLabel} — ${card.title}`}
                       className="inline-flex items-center gap-2.5 text-[15px] font-normal text-brand-lime transition-colors hover:text-brand-lime-hover"
                     >
                       {card.ctaLabel}

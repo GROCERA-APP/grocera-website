@@ -6,9 +6,11 @@ import "@fontsource/sora/700.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WelcomeSound } from "@/components/layout/WelcomeSound";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Grocera — Fresh Groceries Delivered",
     template: "%s | Grocera",

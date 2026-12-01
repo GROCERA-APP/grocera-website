@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "About Us",
   description:
     "Learn about Grocera's mission to bring groceries closer to everyone through technology and community.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {

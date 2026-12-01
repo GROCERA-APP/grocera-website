@@ -4,9 +4,12 @@ import { FeatureShowcase } from "@/features/wishlist/components/FeatureShowcase"
 import { WaitlistForm } from "@/features/wishlist/components/WaitlistForm";
 
 export const metadata: Metadata = {
-  title: "Get the App",
+  title: "Grocery Wishlist & App",
   description:
-    "Join the Grocera waitlist and be the first to experience fresh grocery delivery on your phone.",
+    "Build and share a custom grocery wishlist on Grocera, explore app features, and join the mobile app waitlist.",
+  alternates: {
+    canonical: "/wishlist",
+  },
 };
 
 export default function WishlistPage() {
