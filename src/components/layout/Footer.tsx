@@ -14,7 +14,10 @@ const footerColumns = [
   {
     title: "Social",
     links: [
+      { label: "Twitter (X)", href: "https://twitter.com" },
+      { label: "Facebook", href: "https://facebook.com" },
       { label: "Instagram", href: "https://www.instagram.com/mygrocera/" },
+      { label: "LinkedIn", href: "https://linkedin.com" },
     ],
   },
   {
