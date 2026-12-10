@@ -2,7 +2,6 @@
 
 import { useRef, type ComponentType } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useInView } from "motion/react";
 import { cn } from "@/lib/cn";
 
@@ -213,6 +212,7 @@ export function CtaBanner({
               >
                 {actions.map((action, i) => {
                   const ActionIcon = action.icon ? ICONS[action.icon] : null;
+                  const isExternal = action.href.startsWith("http");
                   return (
                     <motion.div
                       key={action.label}
@@ -227,8 +227,12 @@ export function CtaBanner({
                       whileHover={{ scale: 1.03, x: 4 }}
                       whileTap={{ scale: 0.97 }}
                     >
-                      <Link
+                      <a
                         href={action.href}
+                        {...(isExternal && {
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                        })}
                         className={cn(
                           "inline-flex h-11 items-center gap-2.5 rounded-[8px] bg-white px-4 text-[13px] font-medium text-neutral-900 shadow-xs transition-colors duration-200 hover:bg-neutral-50",
                           action.className,
@@ -241,7 +245,7 @@ export function CtaBanner({
                         {ActionIcon && action.iconPosition === "right" && (
                           <ActionIcon />
                         )}
-                      </Link>
+                      </a>
                     </motion.div>
                   );
                 })}

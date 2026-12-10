@@ -102,6 +102,22 @@ export function PageHero({
             transition={{ duration: 0.5, delay: 0.18, ease: "easeOut" }}
             className="mt-7 flex flex-wrap items-center justify-center gap-3"
           >
+            {/* <a
+              href={primaryCTA.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center justify-center rounded-[10px] bg-brand-primary px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-dark"
+            >
+              {primaryCTA.label}
+            </a>
+            <a
+              href={secondaryCTA.href}
+               target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center justify-center rounded-[10px] border border-brand-primary/35 bg-transparent px-5 text-sm font-medium text-brand-primary transition-colors hover:border-brand-primary hover:bg-brand-primary/5"
+            >
+              {secondaryCTA.label}
+            </a> */}
             <Link
               href={primaryCTA.href}
               className="inline-flex h-10 items-center justify-center rounded-[10px] bg-brand-primary px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-dark"
@@ -135,11 +151,7 @@ export function PageHero({
                 className="relative w-full"
                 style={{ aspectRatio: `${image.width} / ${image.height}` }}
               >
-                <HeroVideo
-                  src={video.src}
-                  poster={image.src}
-                  alt={image.alt}
-                />
+                <HeroVideo src={video.src} poster={image.src} alt={image.alt} />
               </div>
             ) : (
               <Image
