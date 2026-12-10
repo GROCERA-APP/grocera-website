@@ -45,18 +45,22 @@ export function VendorHero() {
             transition={{ duration: 0.5, delay: 0.18, ease: "easeOut" }}
             className="mt-7 flex flex-wrap items-center justify-center gap-3"
           >
-            <Link
+            <a
               href={vendorHero.primaryCTA.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-10 items-center justify-center rounded-[10px] bg-brand-primary px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-dark"
             >
               {vendorHero.primaryCTA.label}
-            </Link>
-            <Link
+            </a>
+            <a
               href={vendorHero.secondaryCTA.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-10 items-center justify-center rounded-[10px] border border-brand-primary/35 bg-transparent px-5 text-sm font-medium text-brand-primary transition-colors hover:border-brand-primary hover:bg-brand-primary/5"
             >
               {vendorHero.secondaryCTA.label}
-            </Link>
+            </a>
           </motion.div>
         </div>
 
@@ -102,7 +106,11 @@ export function VendorHero() {
             aria-hidden="true"
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.5,
+              delay: 0.48,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="pointer-events-none absolute bottom-3 -right-3 z-10 w-[170px] select-none sm:bottom-12 sm:-right-28 sm:w-[234px]"
           >
             <Image

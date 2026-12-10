@@ -123,7 +123,13 @@ export function Navbar() {
               asChild
             >
               {isVendors ? (
-                <Link href="/contact">Get Started</Link>
+                <a
+                  href="https://vendor.mygrocera.com/register"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get Started
+                </a>
               ) : (
                 <Link href="/wishlist">
                   <DownloadTrayIcon />
@@ -268,9 +274,14 @@ export function Navbar() {
                 asChild
               >
                 {isVendors ? (
-                  <Link href="/contact" onClick={() => setMobileOpen(false)}>
+                  <a
+                    href="https://vendor.mygrocera.com/register"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                  >
                     Get Started
-                  </Link>
+                  </a>
                 ) : (
                   <Link href="/wishlist" onClick={() => setMobileOpen(false)}>
                     <DownloadTrayIcon />

@@ -6,8 +6,11 @@ import type { CtaAction, CtaBannerImage } from "@/components/ui/CtaBanner";
 export const vendorHero = {
   headline: "Grow your grocery\nbusiness with Grocera.",
   description: "Reach more customers and manage your store with ease.",
-  primaryCTA: { label: "Create a Vendor Account", href: "/contact" },
-  secondaryCTA: { label: "Log In", href: "/contact" },
+  primaryCTA: {
+    label: "Create a Vendor Account",
+    href: "https://vendor.mygrocera.com/register",
+  },
+  secondaryCTA: { label: "Log In", href: "https://vendor.mygrocera.com/login" },
   image: "/images/hero/vendor-img.svg",
   imageAlt:
     "Smiling female Nigerian grocery vendor standing in front of fresh produce displays",
@@ -153,14 +156,14 @@ export const vendorCtaData: {
   actions: [
     {
       label: "Get Started",
-      href: "/contact",
+      href: "https://vendor.mygrocera.com/register",
       icon: "arrow-up-right",
       iconPosition: "right",
       className: "text-brand-primary",
     },
     {
       label: "Log In",
-      href: "/contact",
+      href: "https://vendor.mygrocera.com/login",
       icon: "arrow-right",
       iconPosition: "right",
       className: "text-brand-primary",
