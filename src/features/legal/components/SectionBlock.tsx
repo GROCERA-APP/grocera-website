@@ -66,6 +66,19 @@ export function SectionBlock({
             </p>
           ))}
 
+        {section.action && (
+          <p className="break-words text-sm leading-relaxed text-neutral-600">
+            {section.action.prefix}
+            <a
+              href={section.action.href}
+              className="font-medium text-brand-primary underline decoration-brand-primary/50 underline-offset-2 transition-colors hover:text-brand-dark hover:decoration-brand-dark"
+            >
+              {section.action.linkLabel}
+            </a>
+            {section.action.suffix}
+          </p>
+        )}
+
         {section.closing && (
           <p className="text-sm leading-relaxed text-neutral-600">
             {section.closing}

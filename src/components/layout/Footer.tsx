@@ -26,6 +26,7 @@ const footerColumns = [
       { label: "Contact Us", href: "/contact" },
       { label: "Terms of Use", href: "/terms-of-use" },
       { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Account Deletion", href: "/account-deletion" },
     ],
   },
 ];

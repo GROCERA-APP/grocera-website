@@ -28,7 +28,9 @@ export function Navbar() {
   const isRiders = pathname === "/riders";
   const isWishlist = pathname === "/wishlist";
   const isLegal =
-    pathname === "/terms-of-use" || pathname === "/privacy-policy";
+    pathname === "/terms-of-use" ||
+    pathname === "/privacy-policy" ||
+    pathname === "/account-deletion";
   const isOverlay = isHome || isLegal || isVendors || isRiders;
 
   useEffect(() => {

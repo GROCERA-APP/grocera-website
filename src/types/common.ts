@@ -57,6 +57,12 @@ export interface LegalSection {
   bullets?: string[];
   afterContent?: string[];
   metaLines?: { label: string; value: string }[];
+  action?: {
+    prefix?: string;
+    linkLabel: string;
+    href: string;
+    suffix?: string;
+  };
   closing?: string;
 }
 

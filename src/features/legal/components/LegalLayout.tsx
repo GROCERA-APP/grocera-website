@@ -29,7 +29,7 @@ export function LegalLayout({
   const showDates = Boolean(effectiveDate || lastUpdated);
 
   return (
-    <div className="bg-[#F9F9F9]">
+    <div className="overflow-x-hidden bg-[#F9F9F9]">
       {/* Soft green header banner spanning behind overlaid Navbar + title + torn edge */}
       <div className="bg-[#EAF3E4] pt-28 pb-10 sm:pt-36 sm:pb-14 lg:pt-[152px]">
         <div className="mx-auto w-full max-w-[1072px] px-4 text-center">
@@ -62,9 +62,9 @@ export function LegalLayout({
 
       {/* Main two-column legal document */}
       <div className="mx-auto w-full max-w-[1072px] px-4 py-12 sm:py-16">
-        <div className="grid items-start gap-8 lg:grid-cols-[235px_1fr] lg:gap-[60px]">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[235px_minmax(0,1fr)] lg:gap-[60px]">
           <TableOfContents sections={sections} />
-          <div className="space-y-10">
+          <div className="min-w-0 space-y-10">
             {introMeta && introMeta.length > 0 && (
               <div className="space-y-1.5 text-sm leading-relaxed">
                 {introMeta.map((item) => (
